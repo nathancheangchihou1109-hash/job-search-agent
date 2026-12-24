@@ -1,0 +1,28 @@
+.DS_Store
+*.tmp
+__pycache__/
+
+# Personal files: keep only the .example versions in git
+apply-pilot/candidate_profile.json
+apply-pilot/agent_handoff_brief.md
+apply-pilot/resumes/*
+!apply-pilot/resumes/.gitkeep
+apply-pilot/drafts/*
+!apply-pilot/drafts/.gitkeep
+*.pdf
+*.docx
+
+# Live run data (headers are committed; new rows are not)
+apply-pilot/dashboard/run_stats_*.jsonl
+
+# Local agent: sign-in profile, saved job pages, logs, contact details, account list
+apply-pilot/local_agent/chrome-profile/
+apply-pilot/local_agent/logs/
+apply-pilot/local_agent/contact.toml
+apply-pilot/local_agent/accounts.csv
+apply-pilot/dashboard/jd_cache/
+apply-pilot/tailored/
+apply-pilot/resume_master.md
+apply-pilot/agent/profile_private.json
+.env
+.venv/

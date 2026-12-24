@@ -1,0 +1,7 @@
+# Copy to contact.toml (gitignored) and fill in. Used only by tools/resume_builder.py and
+# tools/local_apply.py to type into forms; never sent to the model.
+name = "Your Name"
+city = "Metroville, CA"
+phone = "+1 000-000-0000"
+email = "you@example.com"
+linkedin = "linkedin.com/in/your-profile"

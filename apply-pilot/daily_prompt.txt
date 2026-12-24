@@ -1,0 +1,278 @@
+# Active manual-search adapter (approved 2026-11-12)
+
+For an authorized public-web manual run, first read `bot_team/SEARCH_WORKFLOW.md` and follow that active workflow instead of the legacy LinkedIn/cleanup mechanics below. Execute the two-variant-per-family query plan, save the durable queue, and review up to three persisted batches of twelve. Twelve is a batch/context safeguard, not a daily stop. Keep the routine paused, preserve all historical CSV rows, use approved public sources without LinkedIn automation, and leave the 24-hour rule and fit rubric unchanged. Job Tracker owns dashboard writes. Treat the remaining instructions as legacy reference wherever they conflict with this adapter; in particular, do NOT execute STEP 1b or infer broad source permission from old browser instructions.
+
+---
+
+Daily job search. Lead finding only. Do NOT apply to anything.
+
+STEP 1 - Read these first. They are the authority, not this prompt:
+  <project root>/apply-pilot/application_rules.md
+  <project root>/apply-pilot/candidate_profile.json
+  <project root>/apply-pilot/resume_routing.md
+
+Read the "Fit Scoring and Decision Gate" and "Targeting Principle" sections of
+application_rules.md carefully. They define the hard gates, the 0-100 score,
+the feasibility label, and the thresholds.
+
+STEP 1b - Clear old rows from the screening log.
+
+Before searching, open apply-pilot/dashboard/screened_log.csv and
+delete every row whose date is NOT today. Keep the header row and any rows
+dated today (a second session the same day must keep the first session's
+rows). Do NOT touch job_pool.csv; it holds my Pending and Submitted jobs.
+
+STEP 2 - Search LinkedIn Jobs in my signed-in Chrome.
+
+Cost model: running a search is ONE page load and is cheap. OPENING a job
+posting is what costs tokens. So run every query, but open few postings.
+
+LinkedIn workflow update authorized by the user, 2026-10-12:
+Use the current search-results interface and verify visible filters for
+EVERY query. Past 24 hours must be selected (f_TPR=r86400). For PASS 1,
+Remote must be selected and location must be United States. The observed
+Remote URL parameter is f_SAL=f_SA_id_225001%3A272001; verify the visible
+Remote checkbox rather than assuming a URL alone guarantees filtering.
+For PASS 2 select Metroville, CA and remove Remote. The generic location
+URL parameter may be ignored: select the visible location autocomplete.
+Verified Metroville city geoId is 000000001; confirm the page shows
+Metroville, CA (50 mi) and Past 24 hours for all four local searches.
+
+Legacy filters, retained here for reference:
+
+  f_TPR=r86400   posted in the last 24 hours
+  f_E=1,2        internship + entry level only
+  f_WT=2         remote
+
+The new interface may discard f_E and f_WT. This alone is not a blocker.
+Use internship or entry-level search wording where appropriate, and screen
+seniority manually from cards and descriptions. Keep the ten query families
+below; record the exact search wording used. Do not silently replace a broad
+research query with an internship-only query and claim equivalent coverage.
+Record results shown and active filters for every query. Use the small-step
+workflow: one query, extract card job IDs/title/company/age, log all new cards,
+then move to the next query. Open candidates only by direct /jobs/view/<id>/
+URLs after list screening is logged. Update each row immediately. Allow one
+retry for a half-loaded detail page; stop and report if it fails twice.
+Report any filter mismatch, unexpected location results, missing card ages,
+login/CAPTCHA, browser failure, or other issue affecting search coverage.
+
+WHEN LINKEDIN'S INTERFACE FIGHTS YOU (added 2026-10-23, after a run that
+stopped with zero postings reviewed). A filter problem is something to
+REPORT AND WORK AROUND, never a reason to end the run. Only login, CAPTCHA,
+2FA, or an unusual-activity notice ends the run.
+
+  - f_E or f_WT stripped: expected (see above). Continue. Screen seniority
+    and remote status from the cards and descriptions instead.
+  - Location wrong (e.g. "Westerville, OH" instead of Metroville): do not
+    rely on the URL. Click the location box, type "Metroville", and pick
+    "Metroville, California, United States" from the dropdown. Try twice.
+    If it still will not stick, run the query with "Metroville" added to
+    the keywords, then use the location printed on each card to keep only
+    California roles. Record the workaround in active_filters.
+  - Remote filter missing: use the card location / workplace label, and
+    confirm remote status in the description of anything you open.
+  - No job IDs visible in the list text: the IDs are still there. Try, in
+    order:
+      1. Run the JavaScript snippet in VERIFIED METHOD below (best).
+      2. Click the card, then read currentJobId=<id> from the address bar.
+         Do not read the detail pane; that is what costs tokens.
+    Only if both fail for a query, log that query as blocked with the
+    reason, and move on to the next query.
+
+VERIFIED METHOD (tested 2026-10-23 in the user's own Chrome on their Mac):
+
+  Load these URLs directly. LinkedIn redirects them to its AI search page
+  but KEEPS the location and filters (it converts f_WT=2 to its own Remote
+  filter). The page auto-selects the first job on the right; that is
+  normal and is not "opening" anything. Ignore it.
+
+    PASS 1 (Remote, United States):
+    https://www.linkedin.com/jobs/search/?keywords=<query>&geoId=103644278&f_WT=2&f_TPR=r86400
+    PASS 2 (Metroville, CA, 50 mi):
+    https://www.linkedin.com/jobs/search/?keywords=<query>&geoId=000000001&distance=50&f_TPR=r86400
+    Weekly catch-up: replace r86400 with r604800.
+
+  Then read every card on the page, with its job ID, in one JavaScript call:
+
+    [...new Map([...document.querySelectorAll('[componentkey^="job-card-component-ref-"]')]
+      .map(c => [c.getAttribute('componentkey'), c])).values()]
+      .map(c => c.getAttribute('componentkey').replace('job-card-component-ref-', '')
+        + ' | ' + c.innerText.split('\n').map(s => s.trim()).filter(Boolean)
+          .filter(s => !/Verified job|^Selected/.test(s)).join(' / '))
+
+  Each line is "<job id> | title / company / location / ... / Posted N ago".
+  The posting URL is https://www.linkedin.com/jobs/view/<job id>/ .
+  The remote search still mixes in some non-remote cards (e.g. "Baltimore,
+  MD" with no "(Remote)"); keep them in the list and settle remote status
+  from the description if opened.
+
+  If the agent's browser shows "Westerville, OH" or another location
+  the user did not pick, it is almost certainly running on a cloud server,
+  not their Mac. LinkedIn is guessing location from the server's address.
+  Stop and say so; that is not fixable from inside the prompt.
+  - Friday: remember the WEEKLY CATCH-UP below uses Past week, not 24 hours.
+
+PASS 1 - run ALL SIXTEEN of these every day, remote + United States. List view
+only. Do not open any posting yet.
+
+   1. research assistant
+   2. research associate
+   3. research analyst
+   4. data analyst intern
+   5. data analyst entry level
+   6. UX research
+   7. people analytics
+   8. program evaluation
+   9. survey research
+  10. behavioral research
+  11. AI analytics engineer
+  12. AI data analyst
+  13. market research
+  14. consumer insights
+  15. product analyst
+  16. research coordinator
+
+PASS 2 - run ALL SIXTEEN again in each area below, with no f_WT (on-site and
+hybrid), every day (The user, 2026-11-30):
+
+  Metroville, CA (50 mi)
+  Eastford, CA (50 mi)            geoId=000000002&distance=50
+  Westbrook, CA (25 mi)     geoId=000000003&distance=25
+  Baytown, CA (50 mi)          geoId=000000004&distance=50
+  Rest of US, on-site/hybrid    geoId=103644278&f_WT=1%2C3   (run last)
+
+  Jobs from the rest-of-US search are NOT rejected for location: score them,
+  mark them Stretch, take 10 points off, and start the notes with
+  "ELSEWHERE: <city, state>". A start after January 2027 takes 5 points off
+  and is never a reason to reject.
+
+From every results list, record title, company, and posting age. Reject from
+the LIST VIEW, without opening, anything whose title clearly fails a hard gate
+(Postdoctoral, Senior, Staff, Principal, Director, Manager, Scientist, PhD,
+Clinical unless the job is near Metroville, Northport, Westbrook or Baytown, or an
+explicit years-of-experience requirement). Log those as
+outcome "hard_gate" with the reason. Skip anything already in
+screened_log.csv or job_pool.csv.
+
+THEN, BEFORE opening anything, write a screened_log.csv row for EVERY
+surviving candidate with outcome "not_opened_capped", including its URL and
+posted_age. Do this even if there are only three survivors. This guarantees
+nothing is invisible, and it is how I can tell whether the cap is costing me
+good jobs.
+
+Then rank the survivors by how promising the title and company look, and OPEN
+AT MOST 12 PER SESSION, best first. As you open each one, change its row from
+"not_opened_capped" to its real outcome and fill in the scores.
+
+Temporary continuation override authorized by the user, 2026-10-12: for the
+existing October 12 queue only, the 12-posting cap is disabled. Continue
+through all queued rows in direct URL, one-at-a-time reviews, writing each
+result immediately. Stop only for login/CAPTCHA/2FA, or after a posting fails
+to load twice; retain failed postings with the failure reason.
+
+The 12 cap is PER SESSION, not per day. It exists because opening postings
+fills the context window, and a run that overflows loses its place and stops.
+It is not a limit on how many jobs I want.
+
+If survivors remain unopened when you reach 12, say so explicitly and list
+how many. I can then start a fresh session and say "continue with the
+remaining candidates from today", and you will pick them up from the
+not_opened_capped rows in screened_log.csv rather than searching again.
+
+WEEKLY CATCH-UP - on Fridays, or whenever I ask, repeat PASS 1 with
+f_TPR=r604800 (past week) instead of 24 hours. Duplicates will be skipped
+automatically. This recovers anything missed on a day a run stopped early.
+
+Match on the JOB DESCRIPTION, not the title, for any posting you OPEN.
+
+STEP 3 - For EVERY posting, before scoring, verify two things ON THE PAGE:
+
+  a) The posted date. Read it off the posting itself. NEVER assume today's
+     date. If the page says "6 days ago", it is 6 days old and it is rejected.
+     Only postings from the last 24 hours qualify.
+  b) That it is still open. "No longer accepting applications" is an
+     automatic reject.
+
+Both of these have been recorded wrongly before. Check them explicitly.
+
+STEP 4 - Apply the hard gates from application_rules.md. Then score.
+
+Give two scores, skills and interest, as in application_rules.md Step 2, take
+the Step 2b deductions off both, and take the verdict from Step 4. fit_score
+is the skills score; the four sub-score columns stay empty.
+
+Then assign feasibility: Stretch if elsewhere or warned, else Feasible.
+
+STEP 5 - Log EVERY posting you evaluated to:
+  apply-pilot/dashboard/screened_log.csv
+
+One row per posting you looked at, INCLUDING the ones you rejected. This is
+not optional and it is not limited to the ones that pass. The point is to make
+it possible to check later whether a good job was wrongly rejected. A posting
+you scored and discarded without logging is invisible, and an agent cannot
+report the jobs it got wrong.
+
+Columns:
+  date, job_url, company, job_title, posted_age, still_open, outcome,
+  fit_score, score_responsibilities, score_skills, score_level, score_domain,
+  feasibility, rejection_reason
+
+  posted_age      - REQUIRED on every row, exactly as the page or results list
+                    says it, e.g. "14 hours ago", "Reposted 6 hours ago". Never
+                    leave this blank; if the list view shows it, that counts.
+  still_open      - yes / no
+  outcome         - one of exactly these:
+                      presented          verdict yes or maybe, shown to the user
+                      below_threshold    scored, but under the gate
+                      hard_gate          failed a hard gate (say which)
+                      blocked            location/eligibility makes it impossible
+                                         REGARDLESS of score. Use this, not
+                                         below_threshold, when a high-scoring
+                                         role is restricted to another state or
+                                         requires something the user cannot meet.
+                      duplicate          already in job_pool.csv, or already
+                                         logged today in screened_log.csv
+                      not_opened_capped  survived screening but hit the 12 cap
+                      too_old            outside 24 hours
+                      closed             no longer accepting applications
+  fit_score       - the total, and the four sub-scores, whenever you scored it.
+                    If a hard gate stopped you before scoring, leave the score
+                    columns blank and say which gate in rejection_reason.
+  rejection_reason- one short phrase
+
+STEP 6 - Write qualifying rows to:
+  apply-pilot/dashboard/job_pool.csv
+
+Use the existing 19-column header exactly. Do not change the schema or rewrite
+existing rows. Fill fit_score and feasibility. Set status to "Pending". Pick
+resume_variant per resume_routing.md. In notes, say WHY the description
+matched, referencing specific responsibilities, and list any flags:
+  - sponsorship stated as unavailable
+  - start date or duration conflicting with the user's graduation date
+  - hours above 10-12/week
+  - travel required
+  - a required skill the user would have to learn
+
+Flags are surfaced, never used to skip.
+
+STEP 7 - Present to me anything scoring 50 or above. Do not show anything
+below 50. For each, give me: title, company, score with the four sub-scores,
+feasibility, the flags, and the recommended resume variant.
+
+HARD CONSTRAINTS:
+- Do NOT open any application flow, fill any form, upload any file, or submit
+  anything. I review and decide.
+- Never fabricate a listing. Every row needs a real LinkedIn URL you actually
+  visited.
+- Never enter credentials. Stop and report on any login wall, CAPTCHA, or 2FA.
+- Modify only job_pool.csv and screened_log.csv. Do not touch any other file.
+
+Finish with a per-query table: query, location, results shown, rejected from
+the list view, opened, duplicates skipped. Say plainly if you stopped early
+and which queries were left. Then tell me: how many postings you reviewed, how many were rejected
+by the 24-hour rule, how many by the closed-posting rule, how many by hard
+gates, how many scored below 50, and how many you are presenting.
+
+These counts must match the number of rows you wrote to screened_log.csv.
+If they do not match, you skipped logging something. Fix it before reporting.

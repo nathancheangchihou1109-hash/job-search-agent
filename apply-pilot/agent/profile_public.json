@@ -1,0 +1,19 @@
+{
+  "_note": "Example. Copy this file, fill it in, and keep the real one out of git. It must hold NO passport, SEVIS, I-94, phone, email or birth date: this is the only profile ever sent to the model.",
+  "education": "<school>, <degree>, graduating <month year>",
+  "skills": ["<skill 1>", "<skill 2>", "<skill 3>"],
+  "projects": {
+    "Project A": "<one-line description>",
+    "Project B": "<one-line description>"
+  },
+  "wants": "Entry-level or internship roles. Judge skills match first, then whether the work itself is interesting.",
+  "interested_in": ["<kind of work 1>", "<kind of work 2>"],
+  "hard_rules": {
+    "location": "Prefers remote anywhere in the US, or on-site/hybrid near <home area>. On-site elsewhere is allowed. Do not score location; it is handled separately.",
+    "sponsorship": "Prefers employers that sponsor. Silence about sponsorship is fine. An explicit refusal to sponsor is a no.",
+    "level": "Entry-level or internship. No senior roles, no required 2+ years of experience.",
+    "start": "Prefers to start by <month year>. A later start is allowed. Do not score the start date; it is handled separately."
+  },
+  "less_interested_in": ["<kind of work 3>"],
+  "interest_note": "Items in less_interested_in lower the interest score a little. They are NOT deal-breakers. Only the hard_rules are deal-breakers."
+}

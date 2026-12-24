@@ -1,0 +1,29 @@
+# Settings for the free local job-search agent (tools/local_*.py).
+# Change a value here; no code edits needed.
+
+# Which Ollama model scores postings. Pick it with the bake-off in README.md.
+model = "qwen3:14b"
+ollama_url = "http://localhost:11434"
+
+# Uncomment to turn a "thinking" model's reasoning off (faster) or on.
+# Leave it commented out for models that don't support it.
+# think = false
+
+# The agent's own Chrome profile. You sign in to LinkedIn here once
+# (python tools/local_search.py --login). Relative to apply-pilot/.
+chrome_profile_dir = "local_agent/chrome-profile"
+# "chrome" uses your installed Google Chrome. Use "" for Playwright's Chromium.
+chrome_channel = "chrome"
+# Keep false: a visible window looks like a person and is easier to debug.
+headless = false
+
+# Pacing: a random wait between page loads, and a daily cap on postings opened.
+min_wait_seconds = 4
+max_wait_seconds = 9
+daily_cap = 300
+
+# The day the search widens to the past week.
+weekly_day = "Friday"
+
+# How many of Claude's past decisions the model sees as worked examples.
+examples_per_posting = 6

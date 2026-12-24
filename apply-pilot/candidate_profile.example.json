@@ -1,0 +1,134 @@
+{
+  "candidate": {
+    "legal_name": "<legal name>",
+    "preferred_name": "<preferred name>",
+    "email": "<application email>",
+    "phone": "<phone>",
+    "current_location": "<City, State>",
+    "linkedin_url": "<LinkedIn URL>",
+    "portfolio_url": "<portfolio URL>",
+    "github_url": "",
+    "email_note": "Use this address on all applications.",
+    "name_note": "Use the legal name on anything legal, background-check, or identity-verifying; the preferred name is fine on the resume and in correspondence."
+  },
+  "current_status": {
+    "current_role_or_framing": "<student status, school, degree, expected graduation>",
+    "employment_status_answer": "Student",
+    "available_start_date": "Flexible",
+    "notice_period": "N/A (student, no current employer)",
+    "hours_per_week_available": "10-12 hrs/week during the academic term. Confirm per role."
+  },
+  "work_authorization": {
+    "country": "United States",
+    "current_authorization": "<current work-authorization status>",
+    "requires_sponsorship_now": "<true or false>",
+    "requires_sponsorship_in_future": "<true or false>",
+    "answer_exactly_as": "<exact wording to use on forms>",
+    "notes_for_unclear_forms": "Ask the user before answering if the form wording differs from this profile. Never guess whether a specific role is covered by the current authorization or requires sponsorship now.",
+    "withheld_by_design": "Passport and immigration document numbers and dates, and date of birth, are never stored in this file. Agents leave those fields empty and hand the form back to the candidate (agent_handoff_brief.md section 9)."
+  },
+  "targets": {
+    "primary_role_families": [
+      "Research Assistant",
+      "UX Research",
+      "People Analytics",
+      "Quantitative/Behavioral Research"
+    ],
+    "secondary_role_families": [
+      "Data Analyst",
+      "Social Impact Data",
+      "Behavioral Science Analyst",
+      "Program/Impact Evaluation Analyst",
+      "Institutional Research Analyst",
+      "Psychometric/Assessment Analyst"
+    ],
+    "roles_to_avoid": [
+      "Direct one-on-one clinical/therapy roles (e.g. RBT, therapist)",
+      "Sales or quota/commission-driven roles"
+    ],
+    "target_industries": [],
+    "industries_to_avoid": [],
+    "target_company_stage": [],
+    "target_locations": [
+      "Northport, CA",
+      "Metroville, CA",
+      "Westbrook, CA",
+      "Remote (US)"
+    ],
+    "remote_hybrid_onsite_preference": "In-person/hybrid OK if driveable from Northport (Metroville corridor, Westbrook). Remote preferred/required for anything farther.",
+    "relocation_policy": "Not relocating.",
+    "targeting_notes": "MATCH ON JOB DESCRIPTION, NOT TITLE. The role families listed here are reference points, not a whitelist. If a posting's responsibilities and required skills match the user's actual experience, it is in scope even if its title is not listed. Never skip a posting solely because the title is unfamiliar. The roles_to_avoid list and the Skip rules in application_rules.md still apply in full.",
+    "title_list_status": "Reference / illustrative only. Not exhaustive, not a filter."
+  },
+  "compensation": {
+    "base_salary_range": "Not a deciding factor. The user applies regardless of pay, including unpaid roles.",
+    "total_compensation_range": "",
+    "answer_strategy": "If a form REQUIRES a number, use the range stated in that job description, take its midpoint, and add 'open to further discussion.' If the posting states no range, leave blank where allowed, otherwise 'Open to discussion.' Never invent a figure not anchored to the posting.",
+    "notes": "The user will apply to unpaid/volunteer roles. Separately, for a role to count toward their graduation/credit requirements it must be 20+ hrs/week and directly related to their major; that is a credit question, not an application filter."
+  },
+  "resume_files": [
+    {
+      "role_family": "General / unsure fit",
+      "file_path": "resumes/the user_<Surname>_Resume_General.docx",
+      "version": "v2 (fact-checked 2026-08-30)",
+      "use_when": "Default when role family is unclear."
+    },
+    {
+      "role_family": "Research Assistant",
+      "file_path": "resumes/the user_<Surname>_Resume_ResearchAssistant.docx",
+      "version": "v2 (fact-checked 2026-08-30)",
+      "use_when": "Research Assistant, Research Intern, Lab Assistant titles."
+    },
+    {
+      "role_family": "UX Research",
+      "file_path": "resumes/the user_<Surname>_Resume_UXResearch.docx",
+      "version": "v2 (fact-checked 2026-08-30)",
+      "use_when": "UX Researcher, UX Research Intern, Design Research titles."
+    },
+    {
+      "role_family": "People Analytics / Data",
+      "file_path": "resumes/the user_<Surname>_Resume_PeopleAnalytics.docx",
+      "version": "v2 (fact-checked 2026-08-30)",
+      "use_when": "People Analytics, Data Analyst, HR Analytics titles."
+    }
+  ],
+  "voluntary_self_identification": {
+    "strategy": "user_provided",
+    "fill_automatically": true,
+    "gender": "<answer or decline>",
+    "race_ethnicity": "<answer or decline>",
+    "veteran_status": "<answer>",
+    "disability_status": "<answer>",
+    "notes": "User explicitly provided these for use in this private profile file. Still leave blank / choose 'Prefer not to say' on any form where blank is not accepted and confidence in the mapping is low."
+  },
+  "never_guess": [
+    "legal name",
+    "work authorization",
+    "sponsorship",
+    "employment status",
+    "salary expectations",
+    "relocation",
+    "degree dates",
+    "employment dates",
+    "voluntary self-identification",
+    "background check or non-compete questions",
+    "references"
+  ],
+  "references": {
+    "status": "Not stored. The user's projects are coursework, not employment, so most applications in scope do not request references.",
+    "policy": "Do not treat a references field as a blocker by default. If an application requires references, stop and ask the user before filling anything.",
+    "if_needed_candidates": "<course instructors; ask them first>",
+    "required_fields_per_reference": [
+      "full_name",
+      "title_and_institution",
+      "email",
+      "phone",
+      "relationship_to_user",
+      "years_known"
+    ],
+    "list": []
+  },
+  "documents": {
+    "upload_rule": "Upload the PDF version of the resume only. Never upload the .docx."
+  }
+}
